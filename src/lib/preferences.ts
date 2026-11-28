@@ -1,5 +1,6 @@
 // The device's own choices for sounds. They live in this app's local storage, so each device keeps its own: a sound
 // switched on a laptop does not switch on a phone.
+import { TAB_LAYOUTS, type TabLayout } from './types';
 
 export const SOUND_IDS = ['correct', 'wrong', 'coach'] as const;
 export type SoundId = (typeof SOUND_IDS)[number];
@@ -53,26 +54,24 @@ export function writeSoundPrefs(prefs: SoundPrefs): void {
   writeJson(SOUND_KEY, prefs);
 }
 
-// Where the tabs sit: under the screen, as they always have, or in the title bar, next to the wordmark. A choice of this
-// device, kept under its own key in this app's local storage. It is never sent to the account.
-export const TAB_LAYOUTS = ['bottom', 'top'] as const;
-export type TabLayout = (typeof TAB_LAYOUTS)[number];
+// The tab layout is saved on the profile now (see lib/tabLayout.ts). Before that, each device kept its own choice under
+// this key. The choice is read once, moved into the profile, and removed, so nothing is kept in two places.
+const LEGACY_TAB_LAYOUT_KEY = 'botdanna.tabs';
 
-const TAB_LAYOUT_KEY = 'botdanna.tabs';
-
-/** The tab layout of this device. Anything other than "top", and no storage at all, keeps the tabs at the bottom. */
-export function readTabLayout(): TabLayout {
+/** The tab layout this device saved before the profile kept it, or null when there is none. */
+export function readLegacyTabLayout(): TabLayout | null {
   try {
-    return window.localStorage.getItem(TAB_LAYOUT_KEY) === 'top' ? 'top' : 'bottom';
+    const value = window.localStorage.getItem(LEGACY_TAB_LAYOUT_KEY);
+    return (TAB_LAYOUTS as readonly string[]).includes(value ?? '') ? (value as TabLayout) : null;
   } catch {
-    return 'bottom';
+    return null;
   }
 }
 
-export function writeTabLayout(layout: TabLayout): void {
+export function clearLegacyTabLayout(): void {
   try {
-    window.localStorage.setItem(TAB_LAYOUT_KEY, layout);
+    window.localStorage.removeItem(LEGACY_TAB_LAYOUT_KEY);
   } catch {
-    // Storage can be blocked. The choice then lasts until the app closes.
+    // Storage can be blocked. The old choice is then read again next time, and moved again.
   }
 }

@@ -292,7 +292,8 @@
 
   /* ---------- The tabs in the title bar: one white capsule next to the wordmark, with the open tab tinted. With the tabs
      there, the window has no bottom bar, so the space for it goes. ---------- */
-  .frame[data-tabs='top'] {
+  .frame[data-tabs='top'],
+  .frame[data-tabs='sidebar'] {
     --nav-h: 0px;
   }
 
@@ -349,6 +350,54 @@
     .titletabs__item {
       padding: 0 9px;
     }
+  }
+
+  /* ---------- The tabs as a sidebar: a column of icons at the left of the page, with no words. The page keeps the rest
+     of the width, and the bottom bar's space goes (see --nav-h above). ---------- */
+  .shell--side {
+    grid-template-columns: var(--sidenav-w, 68px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .sidenav {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 0;
+    border-right: 1px solid var(--line);
+    background: var(--canvas);
+    overflow-y: auto;
+  }
+
+  .sidenav__item {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    color: var(--muted);
+    transition:
+      background-color 0.15s var(--ease),
+      color 0.15s var(--ease);
+  }
+
+  .sidenav__item svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sidenav__item:hover {
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+
+  .sidenav__item.is-active {
+    background: var(--primary-50);
+    color: var(--primary-700);
   }
 
   /* ---------- Wordmark: the display face of the hero (Unbounded, weight 800, tracking -0.02em), as on the website ---------- */
@@ -477,6 +526,17 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  /* Three choices side by side (the tabs), stacked again in a narrow window. */
+  .mode-grid.mode-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    .mode-grid.mode-grid--three {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .mode-card {

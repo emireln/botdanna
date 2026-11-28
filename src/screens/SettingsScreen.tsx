@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { Cloud, CircleHelp, Laptop, PanelBottom, PanelTop, Play, SlidersHorizontal, Sparkles, Star, Trash2, UserRound, Volume2 } from 'lucide-react';
+import { Cloud, CircleHelp, Laptop, PanelBottom, PanelLeft, PanelTop, Play, SlidersHorizontal, Sparkles, Star, Trash2, UserRound, Volume2 } from 'lucide-react';
 import { LanguageSwitch } from '../components/LanguageSwitch';
 import { KeyConnect, PROVIDER_LABEL } from '../components/KeyConnect';
 import { LookPicker } from '../components/LookPicker';
@@ -22,7 +22,7 @@ import { useAuth } from '../state/auth';
 import { useAppData } from '../state/appData';
 import { useTabLayout } from '../state/tabLayout';
 import { useToast } from '../state/toast';
-import type { AIModel, LookId, Provider } from '../lib/types';
+import type { AIModel, LookId, Provider, TabLayout } from '../lib/types';
 
 // The pages of Settings. Each one has an address of its own, so a link to it and the back button both work.
 const SECTIONS = [
@@ -45,8 +45,9 @@ export function SettingsScreen() {
   const [savingLook, setSavingLook] = useState(false);
   // The device's own choices for sounds. Each change is saved on this device as it is made.
   const [sounds, setSounds] = useState<SoundPrefs>(() => readSoundPrefs());
-  // Where the tabs sit on this device. Only this device: the choice is never sent to the account.
+  // Where the tabs sit. The choice is saved to the profile, like the look.
   const { layout: tabLayout, setLayout: setTabLayout } = useTabLayout();
+  const [savingTabs, setSavingTabs] = useState(false);
   const changeSounds = (next: SoundPrefs) => {
     writeSoundPrefs(next);
     setSounds(next);
@@ -62,6 +63,18 @@ export function SettingsScreen() {
       notify(t(errorText(error)), 'error');
     } finally {
       setSavingLook(false);
+    }
+  };
+  const chooseTabs = async (next: TabLayout) => {
+    if (next === tabLayout) return;
+    setSavingTabs(true);
+    try {
+      await setTabLayout(next);
+      notify(t('Your tabs are saved.'), 'ok');
+    } catch (error) {
+      notify(t(errorText(error)), 'error');
+    } finally {
+      setSavingTabs(false);
     }
   };
   const { notify } = useToast();
@@ -364,8 +377,9 @@ export function SettingsScreen() {
               <LookPicker value={look} disabled={savingLook} onChange={(next) => void chooseLook(next)} />
         
               <SectionTitle title={t('Tabs')} />
-              <div className="mode-grid" role="radiogroup" aria-label={t('Tabs')}>
-                <button type="button" role="radio" aria-checked={tabLayout === 'bottom'} className="mode-card" onClick={() => setTabLayout('bottom')}>
+              <p className="muted">{t('Your tabs are saved to your account. Without an account they are kept on this device.')}</p>
+              <div className="mode-grid mode-grid--three" role="radiogroup" aria-label={t('Tabs')}>
+                <button type="button" role="radio" aria-checked={tabLayout === 'bottom'} disabled={savingTabs} className="mode-card" onClick={() => void chooseTabs('bottom')}>
                   <span className="mode-card__icon">
                     <PanelBottom aria-hidden="true" />
                   </span>
@@ -373,7 +387,7 @@ export function SettingsScreen() {
                   <span className="mode-card__text">{t('The tabs sit under the screen, as on a phone.')}</span>
                   <span className="mode-card__tick">{tabLayout === 'bottom' && <span aria-hidden="true">✓</span>}</span>
                 </button>
-                <button type="button" role="radio" aria-checked={tabLayout === 'top'} className="mode-card" onClick={() => setTabLayout('top')}>
+                <button type="button" role="radio" aria-checked={tabLayout === 'top'} disabled={savingTabs} className="mode-card" onClick={() => void chooseTabs('top')}>
                   <span className="mode-card__icon">
                     <PanelTop aria-hidden="true" />
                   </span>
@@ -381,8 +395,15 @@ export function SettingsScreen() {
                   <span className="mode-card__text">{t('The tabs sit in the title bar, next to the wordmark.')}</span>
                   <span className="mode-card__tick">{tabLayout === 'top' && <span aria-hidden="true">✓</span>}</span>
                 </button>
+                <button type="button" role="radio" aria-checked={tabLayout === 'sidebar'} disabled={savingTabs} className="mode-card" onClick={() => void chooseTabs('sidebar')}>
+                  <span className="mode-card__icon">
+                    <PanelLeft aria-hidden="true" />
+                  </span>
+                  <span className="mode-card__title">{t('In a sidebar')}</span>
+                  <span className="mode-card__text">{t('Only icons, in a column at the left of the screen.')}</span>
+                  <span className="mode-card__tick">{tabLayout === 'sidebar' && <span aria-hidden="true">✓</span>}</span>
+                </button>
               </div>
-              <p className="muted small">{t('Saved on this device only. It is not kept in your account.')}</p>
             </>
           )}
 

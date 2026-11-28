@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { BottomNav } from './NavTabs';
+import { BottomNav, SideNav } from './NavTabs';
 import { useTabLayout } from '../state/tabLayout';
 
 export function AppShell() {
@@ -16,7 +16,9 @@ export function AppShell() {
   }, [location.pathname]);
 
   return (
-    <div className="shell">
+    <div className={`shell${layout === 'sidebar' ? ' shell--side' : ''}`}>
+      {/* With the tabs in a sidebar, the column of icons is the first column of the shell, before the page. */}
+      {layout === 'sidebar' && <SideNav />}
       <main className="main" ref={mainRef}>
         {/* A section fades in with a CSS animation when it opens. Nothing waits for the old page to leave first, and
             nothing is animated in JavaScript while the new page mounts, so the change does not stutter. */}

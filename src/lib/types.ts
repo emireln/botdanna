@@ -24,6 +24,10 @@ export const GOALS: readonly Goal[] = ['english', 'toefl'];
 export type LookId = 'classic' | 'playful';
 export const LOOKS: readonly LookId[] = ['classic', 'playful'];
 
+/** Where the tabs sit: under the screen, in the title bar beside the wordmark, or in a column of icons at the left. */
+export type TabLayout = 'bottom' | 'top' | 'sidebar';
+export const TAB_LAYOUTS: readonly TabLayout[] = ['bottom', 'top', 'sidebar'];
+
 export type Accent = 'blue' | 'teal' | 'amber' | 'ink';
 
 interface QuestionBase {
@@ -110,6 +114,8 @@ export interface ProfileRow {
   goal: Goal;
   /** The look chosen in Settings. Kept on the account, or on this device when there is no account. */
   ui_style: LookId;
+  /** Where the tabs sit. Kept on the account, or on this device when there is no account. */
+  tab_layout: TabLayout;
   target_score: number;
   exam_date: string | null;
   /** The exam the learner is preparing for, named as they wrote it. Null when they have not named one. */

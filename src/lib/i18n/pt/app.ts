@@ -1756,6 +1756,9 @@ export const APP_PT: Record<string, string> = {
   'Quiz me on my words': 'Teste-me sobre minhas palavras',
   'Quiz me on the words I saved, one at a time.': 'Teste-me sobre as palavras que salvei, uma de cada vez.',
   'Find in this chat': 'Buscar nesta conversa',
+  'More': 'Mais',
+  'Answers from {provider}': 'Respostas de {provider}',
+  'More ways to work': 'Mais formas de trabalhar',
   '{current} of {count}': '{current} de {count}',
   'Your writing scores': 'Suas notas de escrita',
   'Scores out of 100, oldest first.': 'Notas de 0 a 100, da mais antiga para a mais recente.',
@@ -1765,7 +1768,10 @@ export const APP_PT: Record<string, string> = {
   'In the title bar': 'Na barra do título',
   'The tabs sit under the screen, as on a phone.': 'As abas ficam embaixo da tela, como em um celular.',
   'The tabs sit in the title bar, next to the wordmark.': 'As abas ficam na barra do título, ao lado do nome do app.',
-  'Saved on this device only. It is not kept in your account.': 'Salvo somente neste dispositivo. Não fica guardado na sua conta.',
+  'Your tabs are saved to your account. Without an account they are kept on this device.': 'Suas abas são salvas na sua conta. Sem conta, elas ficam guardadas neste dispositivo.',
+  'In a sidebar': 'Em uma barra lateral',
+  'Only icons, in a column at the left of the screen.': 'Só ícones, em uma coluna à esquerda da tela.',
+  'Your tabs are saved.': 'Suas abas foram salvas.',
   // The 1.3.0 release note (What's new)
   'The Classic look has the pill design: the cards, buttons, tabs and tags have the same rounded corners as the Playful look.':
     'O visual Clássico tem o desenho de pílula: cartões, botões, abas e etiquetas têm os mesmos cantos arredondados do visual Divertido.',
